@@ -35,6 +35,12 @@ No build, test, lint, or run commands are defined yet because there is no implem
 # Not defined yet — no implementation.
 ```
 
+## Selected stack
+
+- Backend: Go, with SQLite for simple use cases and testing and PostgreSQL for larger deployments.
+- UI: React + TypeScript.
+- Deployment: containerized.
+
 ## Repo map
 
 | Path | What's there |
@@ -43,14 +49,16 @@ No build, test, lint, or run commands are defined yet because there is no implem
 | `AGENTS.md` | This agent instruction file |
 | `cmd/` | Planned Go backend entry points; not implemented |
 | `internal/` | Planned backend domain, persistence, discovery, and scheduling code; not implemented |
-| `ui/` | Planned browser UI; not implemented |
+| `ui/` | Planned React + TypeScript browser UI; not implemented |
 | `site/` | Planned product page and releases page; not implemented |
 
 ## Known pitfalls
 
 - “Read-only” applies to discovered network systems. Labview's own metadata database is writable; do not confuse the two.
-- Known entities use normalized MAC address as identity. Do not silently substitute IP or hostname identity; MAC-less handling is an open SPEC question.
-- The service retry and one-week lifecycle rules have an explicit state-machine ambiguity in OQ-4. Resolve it before implementing transitions.
+- Test persistence on both SQLite and PostgreSQL; do not assume engine-specific SQL is portable.
+- Known entities use normalized MAC address as identity. Hold MAC-less responders as pending observations until a MAC is known; never assign a temporary IP-based or placeholder-MAC identity.
+- After five failed service retries, record the `down`/`unverified` transition timestamp. That timestamp starts a one-week window; any successful clearing during the window terminates it. If the state is not cleared and the week elapses, remove the service.
+- Agent-supplied enrichment metadata is separate from user-managed metadata and requires review before overwriting user fields.
 - No live scan or deploy without showing exact commands/targets and receiving approval.
 
 ## Distribution
