@@ -1,6 +1,6 @@
 # Labview — Specification
 
-**Version:** 0.2.0 · **Date:** 2026-12-26 · **Status:** Draft — Q&A decisions recorded; no implementation · **Platform:** Containerized Go backend + React/TypeScript UI; SQLite or PostgreSQL persistence
+**Version:** 0.3.0 · **Date:** 2026-12-26 · **Status:** Draft — M1 implementation ready for review; not merged · **Platform:** Containerized Go backend + React/TypeScript UI; SQLite or PostgreSQL persistence
 
 ## 1. Vision & scope
 
@@ -73,7 +73,7 @@ Non-goals: internet-scale discovery, service configuration, automated remediatio
 | M | Scope | Exit criteria | Status |
 |---|---|---|---|
 | M0 | Repository bootstrap and governance | Confirmed repository contains SPEC.md, AGENTS.md, .gitignore, and initial skeleton on `main`. | DONE 2026-12-26 — initial commit prepared; public repository `lindblombr/labview` created. |
-| M1 | Persistence and domain model | Database migrations and entity, metadata, and dependency tests pass. | IN PROGRESS — SQLite/PostgreSQL support selected; implementation not started. |
+| M1 | Persistence and domain model | Database migrations and entity, metadata, and dependency tests pass. | IN PROGRESS — M1 implementation and verification complete; awaiting review/merge. |
 | M2 | Discovery and service lifecycle | ICMP, mDNS/DNS, TCP service, 15-minute scheduling, retry, and one-week lifecycle tests pass; live acceptance requires approval. | BLOCKED — awaiting M1 and approved live targets. |
 | M3 | Card, metadata, and graph UI | UI acceptance tests and recorded visual check pass against the lab4t design system. | BLOCKED — awaiting M2 API. |
 | M4 | Enrichment and product presence | Fake-agent enrichment contract tests pass; product page, releases page, and source-repository link are grounded in shipped behavior. | BLOCKED — awaiting M3 and agent configuration. |
@@ -110,4 +110,4 @@ Probe date: 2026-12-26.
 - `gh repo view lindblombr/labview` did not find an accessible repository. No `~/work/labview` repository existed before this draft was staged.
 - Most listed fleet repositories are public, but private repositories also exist; visibility therefore requires an explicit choice rather than an assumed default.
 - The local lab4t-web SPEC defines the shared design system as Space Grotesk + JetBrains Mono with a dark navy palette and brand-derived accent.
-- No implementation, live network scan, or deployment has been performed. Repository bootstrap is recorded in decision 5.
+- M1 implementation and tests exist locally on `issue-3-persistence-domain-model`; no live network scan or deployment has been performed. Repository bootstrap is recorded in decision 5.
