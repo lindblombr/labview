@@ -19,20 +19,21 @@ Labview is a read-only home-lab network inventory with a card UI, directed depen
 
 ## Project-specific commands
 
-No build, test, lint, or run commands are defined yet because there is no implementation. M1 must replace this section with verified commands before any implementation is reported complete.
+Requires Go 1.27.5 or newer. PostgreSQL integration tests start a disposable embedded PostgreSQL instance; the first run may download its binaries.
 
 ```bash
 # Build:
-# Not defined yet — no implementation.
+go build ./cmd/labview
 
-# Test gates:
-# Not defined yet — no implementation.
+# Test gates (run all before claiming done):
+go test -count=1 ./...
 
 # Lint/format:
-# Not defined yet — no implementation.
+gofmt -w cmd/labview/*.go internal/domain/*.go internal/persistence/*.go
+go vet ./...
 
 # Run locally:
-# Not defined yet — no implementation.
+go run ./cmd/labview /path/to/labview.db
 ```
 
 ## Selected stack
@@ -47,8 +48,9 @@ No build, test, lint, or run commands are defined yet because there is no implem
 |---|---|
 | `SPEC.md` | Normative specification, requirements, milestones, decisions, and open questions |
 | `AGENTS.md` | This agent instruction file |
-| `cmd/` | Planned Go backend entry points; not implemented |
-| `internal/` | Planned backend domain, persistence, discovery, and scheduling code; not implemented |
+| `cmd/labview/` | Go CLI entrypoint for migrations and entity inspection |
+| `internal/domain/` | Domain models and MAC normalization |
+| `internal/persistence/` | Versioned SQLite/PostgreSQL store and repositories |
 | `ui/` | Planned React + TypeScript browser UI; not implemented |
 | `site/` | Planned product page and releases page; not implemented |
 
