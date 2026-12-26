@@ -1,0 +1,58 @@
+# AGENTS.md — Labview
+
+Instructions for AI agents and humans working in this repository. This file projects the [lab4t-framework STANDARD](https://github.com/lindblombr/lab4t-framework) onto Labview; where they disagree, the standard wins.
+
+## What this project is
+
+Labview is a read-only home-lab network inventory with a card UI, directed dependency graph, persistent backend, and periodic discovery. See `SPEC.md` for the normative requirements.
+
+## The rules (from the framework standard)
+
+1. **Spec first.** Material behavior, architecture, or requirement changes update `SPEC.md` in the same change set. Code that contradicts the SPEC is a bug.
+2. **Issue-driven.** Work starts with a GitHub issue describing the problem, approach, and acceptance criteria. Branches reference the issue; PRs close it with `Closes #<n>`.
+3. **Humans merge.** Prepare branches and PR content and stop at *ready for review*. Never self-merge without explicit approval.
+4. **Verify before claiming done.** Run the test gates below and report real output, not expected results.
+5. **Product-facing changes complete the loop:** update the product page and releases page with grounded claims, then distribution if the build shape changed, then deploy only after showing exact commands and receiving explicit confirmation.
+6. **Push to origin is the final step** after verification: confirm remote reachability, fast-forward or surface divergence, and check that no sensitive material is in the history.
+7. **Live systems are read-only until approved.** Show the exact planned action and obtain prior approval for any state change. Live discovery also requires approved targets and commands.
+8. **Secrets never ride along.** Never commit, echo, or write secrets to files. Never commit session or agent artifacts.
+
+## Project-specific commands
+
+No build, test, lint, or run commands are defined yet because there is no implementation. M1 must replace this section with verified commands before any implementation is reported complete.
+
+```bash
+# Build:
+# Not defined yet — no implementation.
+
+# Test gates:
+# Not defined yet — no implementation.
+
+# Lint/format:
+# Not defined yet — no implementation.
+
+# Run locally:
+# Not defined yet — no implementation.
+```
+
+## Repo map
+
+| Path | What's there |
+|---|---|
+| `SPEC.md` | Normative specification, requirements, milestones, decisions, and open questions |
+| `AGENTS.md` | This agent instruction file |
+| `cmd/` | Planned Go backend entry points; not implemented |
+| `internal/` | Planned backend domain, persistence, discovery, and scheduling code; not implemented |
+| `ui/` | Planned browser UI; not implemented |
+| `site/` | Planned product page and releases page; not implemented |
+
+## Known pitfalls
+
+- “Read-only” applies to discovered network systems. Labview's own metadata database is writable; do not confuse the two.
+- Known entities use normalized MAC address as identity. Do not silently substitute IP or hostname identity; MAC-less handling is an open SPEC question.
+- The service retry and one-week lifecycle rules have an explicit state-machine ambiguity in OQ-4. Resolve it before implementing transitions.
+- No live scan or deploy without showing exact commands/targets and receiving approval.
+
+## Distribution
+
+None yet. Build from source only; no binaries are distributed. A Homebrew formula or other distribution channel may be added later when the build shape is real and confirmed.

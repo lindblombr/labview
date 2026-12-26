@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Go build and test artifacts
+/labview
+/bin/
+/dist/
+/build/
+*.test
+*.out
+coverage.*
+/tmp/
+
+# Optional tooling artifacts
+.venv/
+venv/
+*.egg-info/
+__pycache__/
+
+# Local runtime data
+data/
+var/
+*.db
+*.db-shm
+*.db-wal
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
